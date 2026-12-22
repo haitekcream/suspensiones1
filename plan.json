@@ -1,0 +1,875 @@
+{
+ "version": 2,
+ "peso_kg": 81,
+ "presas": {
+  "cazo": {
+   "nombre": "Cazo",
+   "corto": "Cazo",
+   "tipo": "cazo",
+   "num": null,
+   "prof": "muy profunda"
+  },
+  "prof4": {
+   "nombre": "Regleta profunda de 4 dedos",
+   "corto": "Regleta profunda",
+   "tipo": "regleta",
+   "num": null,
+   "prof": "≈ 45 mm?"
+  },
+  "media4": {
+   "nombre": "Regleta media de 4 dedos",
+   "corto": "Regleta media",
+   "tipo": "regleta",
+   "num": null,
+   "prof": "≈ 20 mm?"
+  },
+  "romo20": {
+   "nombre": "Romo de 20°",
+   "corto": "Romo 20°",
+   "tipo": "romo",
+   "num": null,
+   "prof": "20°"
+  },
+  "ag3m": {
+   "nombre": "Agujero medio de 3 dedos",
+   "corto": "Agujero 3 medio",
+   "tipo": "agujero",
+   "num": null,
+   "prof": "≈ 20–30 mm?"
+  }
+ },
+ "posiciones": {
+  "EX": {
+   "nombre": "Extensión",
+   "ficha": 1
+  },
+  "SA": {
+   "nombre": "Semiarqueo",
+   "ficha": 2
+  },
+  "T3": {
+   "nombre": "Tres dedos en abierto",
+   "ficha": 4
+  },
+  "RO": {
+   "nombre": "Romo (mano abierta)",
+   "ficha": 5
+  }
+ },
+ "fases": {
+  "ADA": {
+   "nombre": "Adaptación",
+   "margen": "≥ 10 s",
+   "nota": "10 s sintiendo que podrías 20 · esfuerzo ≈ 5/10",
+   "carga": "40–50 kg en manos (báscula 31–41 kg)"
+  },
+  "D1": {
+   "nombre": "Desarrollo 1",
+   "margen": "5 s",
+   "nota": "10 s sintiendo que podrías 15 · «10(15)»",
+   "carga": "carga del test de la semana 4 (ej.: 65 kg en manos, báscula 16 kg)"
+  },
+  "D2": {
+   "nombre": "Desarrollo 2",
+   "margen": "3–4 s",
+   "nota": "10 s sintiendo que podrías 13–14 · «10(13)»",
+   "carga": "carga del test de la semana 8 + 2 kg, para trabajar con 3–4 s de margen (ej.: 70 + 2 = 72 kg, báscula 9 kg)"
+  },
+  "DES": {
+   "nombre": "Descarga y test",
+   "margen": "≥ 5 s",
+   "nota": "semana suave: llegas fresco al test",
+   "carga": "90 % de la carga de trabajo"
+  }
+ },
+ "semanas": [
+  {
+   "n": 1,
+   "fase": "ADA",
+   "nota": "Aprende las posiciones. El test es submáximo: para con 5 s de margen.",
+   "martes": [
+    {
+     "tipo": "series",
+     "pos": "EX",
+     "presa": "prof4",
+     "series": 1,
+     "reps": 5,
+     "colgar_s": 10,
+     "descanso_rep_s": 20,
+     "descanso_serie_s": 120
+    },
+    {
+     "tipo": "series",
+     "pos": "EX",
+     "presa": "media4",
+     "series": 1,
+     "reps": 5,
+     "colgar_s": 10,
+     "descanso_rep_s": 20,
+     "descanso_serie_s": 120
+    },
+    {
+     "tipo": "series",
+     "pos": "SA",
+     "presa": "media4",
+     "series": 1,
+     "reps": 5,
+     "colgar_s": 10,
+     "descanso_rep_s": 20,
+     "descanso_serie_s": 120
+    }
+   ],
+   "jueves": [
+    {
+     "tipo": "test"
+    },
+    {
+     "tipo": "series",
+     "pos": "EX",
+     "presa": "prof4",
+     "series": 1,
+     "reps": 5,
+     "colgar_s": 10,
+     "descanso_rep_s": 20,
+     "descanso_serie_s": 120
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "fase": "ADA",
+   "nota": "Sube el volumen: de 3 a 4 series. La carga, igual.",
+   "martes": [
+    {
+     "tipo": "series",
+     "pos": "EX",
+     "presa": "prof4",
+     "series": 1,
+     "reps": 5,
+     "colgar_s": 10,
+     "descanso_rep_s": 20,
+     "descanso_serie_s": 120
+    },
+    {
+     "tipo": "series",
+     "pos": "EX",
+     "presa": "media4",
+     "series": 1,
+     "reps": 5,
+     "colgar_s": 10,
+     "descanso_rep_s": 20,
+     "descanso_serie_s": 120
+    },
+    {
+     "tipo": "series",
+     "pos": "SA",
+     "presa": "media4",
+     "series": 1,
+     "reps": 5,
+     "colgar_s": 10,
+     "descanso_rep_s": 20,
+     "descanso_serie_s": 120
+    },
+    {
+     "tipo": "series",
+     "pos": "RO",
+     "presa": "romo20",
+     "series": 1,
+     "reps": 5,
+     "colgar_s": 10,
+     "descanso_rep_s": 20,
+     "descanso_serie_s": 120
+    }
+   ],
+   "jueves": [
+    {
+     "tipo": "series",
+     "pos": "EX",
+     "presa": "prof4",
+     "series": 1,
+     "reps": 5,
+     "colgar_s": 10,
+     "descanso_rep_s": 20,
+     "descanso_serie_s": 120
+    },
+    {
+     "tipo": "series",
+     "pos": "EX",
+     "presa": "media4",
+     "series": 1,
+     "reps": 5,
+     "colgar_s": 10,
+     "descanso_rep_s": 20,
+     "descanso_serie_s": 120
+    },
+    {
+     "tipo": "series",
+     "pos": "SA",
+     "presa": "media4",
+     "series": 1,
+     "reps": 5,
+     "colgar_s": 10,
+     "descanso_rep_s": 20,
+     "descanso_serie_s": 120
+    },
+    {
+     "tipo": "series",
+     "pos": "RO",
+     "presa": "romo20",
+     "series": 1,
+     "reps": 5,
+     "colgar_s": 10,
+     "descanso_rep_s": 20,
+     "descanso_serie_s": 120
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "fase": "ADA",
+   "nota": "Mismo volumen. Sube la carga solo si mantienes ≥ 10 s de margen.",
+   "martes": [
+    {
+     "tipo": "series",
+     "pos": "EX",
+     "presa": "prof4",
+     "series": 1,
+     "reps": 5,
+     "colgar_s": 10,
+     "descanso_rep_s": 20,
+     "descanso_serie_s": 120
+    },
+    {
+     "tipo": "series",
+     "pos": "EX",
+     "presa": "media4",
+     "series": 1,
+     "reps": 5,
+     "colgar_s": 10,
+     "descanso_rep_s": 20,
+     "descanso_serie_s": 120
+    },
+    {
+     "tipo": "series",
+     "pos": "SA",
+     "presa": "media4",
+     "series": 1,
+     "reps": 5,
+     "colgar_s": 10,
+     "descanso_rep_s": 20,
+     "descanso_serie_s": 120
+    },
+    {
+     "tipo": "series",
+     "pos": "RO",
+     "presa": "romo20",
+     "series": 1,
+     "reps": 5,
+     "colgar_s": 10,
+     "descanso_rep_s": 20,
+     "descanso_serie_s": 120
+    }
+   ],
+   "jueves": [
+    {
+     "tipo": "series",
+     "pos": "EX",
+     "presa": "prof4",
+     "series": 1,
+     "reps": 5,
+     "colgar_s": 10,
+     "descanso_rep_s": 20,
+     "descanso_serie_s": 120
+    },
+    {
+     "tipo": "series",
+     "pos": "EX",
+     "presa": "media4",
+     "series": 1,
+     "reps": 5,
+     "colgar_s": 10,
+     "descanso_rep_s": 20,
+     "descanso_serie_s": 120
+    },
+    {
+     "tipo": "series",
+     "pos": "SA",
+     "presa": "media4",
+     "series": 1,
+     "reps": 5,
+     "colgar_s": 10,
+     "descanso_rep_s": 20,
+     "descanso_serie_s": 120
+    },
+    {
+     "tipo": "series",
+     "pos": "RO",
+     "presa": "romo20",
+     "series": 1,
+     "reps": 5,
+     "colgar_s": 10,
+     "descanso_rep_s": 20,
+     "descanso_serie_s": 120
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "fase": "DES",
+   "nota": "Descarga. El test del jueves da la carga de las semanas 5–7.",
+   "martes": [
+    {
+     "tipo": "series",
+     "pos": "EX",
+     "presa": "media4",
+     "series": 1,
+     "reps": 5,
+     "colgar_s": 10,
+     "descanso_rep_s": 20,
+     "descanso_serie_s": 120
+    },
+    {
+     "tipo": "series",
+     "pos": "RO",
+     "presa": "romo20",
+     "series": 1,
+     "reps": 5,
+     "colgar_s": 10,
+     "descanso_rep_s": 20,
+     "descanso_serie_s": 120
+    }
+   ],
+   "jueves": [
+    {
+     "tipo": "test"
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "fase": "D1",
+   "nota": "Suspensiones de 10 s con 5 s de margen. Extensión con su propia carga.",
+   "martes": [
+    {
+     "tipo": "suspensiones",
+     "pos": "SA",
+     "presa": "media4",
+     "reps": 4,
+     "colgar_s": 10,
+     "descanso_rep_s": 120
+    },
+    {
+     "tipo": "suspensiones",
+     "pos": "EX",
+     "presa": "media4",
+     "reps": 2,
+     "colgar_s": 10,
+     "descanso_rep_s": 120
+    }
+   ],
+   "jueves": [
+    {
+     "tipo": "suspensiones",
+     "pos": "SA",
+     "presa": "media4",
+     "reps": 4,
+     "colgar_s": 10,
+     "descanso_rep_s": 120
+    },
+    {
+     "tipo": "suspensiones",
+     "pos": "EX",
+     "presa": "media4",
+     "reps": 2,
+     "colgar_s": 10,
+     "descanso_rep_s": 120
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "fase": "D1",
+   "nota": "Sube el volumen: 7 suspensiones.",
+   "martes": [
+    {
+     "tipo": "suspensiones",
+     "pos": "SA",
+     "presa": "media4",
+     "reps": 5,
+     "colgar_s": 10,
+     "descanso_rep_s": 120
+    },
+    {
+     "tipo": "suspensiones",
+     "pos": "EX",
+     "presa": "media4",
+     "reps": 2,
+     "colgar_s": 10,
+     "descanso_rep_s": 120
+    }
+   ],
+   "jueves": [
+    {
+     "tipo": "suspensiones",
+     "pos": "SA",
+     "presa": "media4",
+     "reps": 5,
+     "colgar_s": 10,
+     "descanso_rep_s": 120
+    },
+    {
+     "tipo": "suspensiones",
+     "pos": "EX",
+     "presa": "media4",
+     "reps": 2,
+     "colgar_s": 10,
+     "descanso_rep_s": 120
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "fase": "D1",
+   "nota": "8 suspensiones. Si en la semana 6 te sobró margen, mejor +2 kg y quedarte en 7: una variable cada vez.",
+   "martes": [
+    {
+     "tipo": "suspensiones",
+     "pos": "SA",
+     "presa": "media4",
+     "reps": 5,
+     "colgar_s": 10,
+     "descanso_rep_s": 120
+    },
+    {
+     "tipo": "suspensiones",
+     "pos": "EX",
+     "presa": "media4",
+     "reps": 3,
+     "colgar_s": 10,
+     "descanso_rep_s": 120
+    }
+   ],
+   "jueves": [
+    {
+     "tipo": "suspensiones",
+     "pos": "SA",
+     "presa": "media4",
+     "reps": 5,
+     "colgar_s": 10,
+     "descanso_rep_s": 120
+    },
+    {
+     "tipo": "suspensiones",
+     "pos": "EX",
+     "presa": "media4",
+     "reps": 3,
+     "colgar_s": 10,
+     "descanso_rep_s": 120
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "fase": "DES",
+   "nota": "Descarga al 90 %. El test da la carga de las semanas 9–11.",
+   "martes": [
+    {
+     "tipo": "suspensiones",
+     "pos": "SA",
+     "presa": "media4",
+     "reps": 2,
+     "colgar_s": 10,
+     "descanso_rep_s": 120
+    },
+    {
+     "tipo": "suspensiones",
+     "pos": "EX",
+     "presa": "media4",
+     "reps": 2,
+     "colgar_s": 10,
+     "descanso_rep_s": 120
+    }
+   ],
+   "jueves": [
+    {
+     "tipo": "test"
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "fase": "D2",
+   "nota": "Margen 3–4 s y 3 min de descanso. Tres dedos nuevos: esta semana, margen 5 s.",
+   "martes": [
+    {
+     "tipo": "suspensiones",
+     "pos": "SA",
+     "presa": "media4",
+     "reps": 4,
+     "colgar_s": 10,
+     "descanso_rep_s": 180
+    },
+    {
+     "tipo": "suspensiones",
+     "pos": "T3",
+     "presa": "ag3m",
+     "reps": 2,
+     "colgar_s": 10,
+     "descanso_rep_s": 180
+    }
+   ],
+   "jueves": [
+    {
+     "tipo": "suspensiones",
+     "pos": "SA",
+     "presa": "media4",
+     "reps": 4,
+     "colgar_s": 10,
+     "descanso_rep_s": 180
+    },
+    {
+     "tipo": "suspensiones",
+     "pos": "T3",
+     "presa": "ag3m",
+     "reps": 2,
+     "colgar_s": 10,
+     "descanso_rep_s": 180
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "fase": "D2",
+   "nota": "7 suspensiones. Tres dedos, ya con margen 3–4 s.",
+   "martes": [
+    {
+     "tipo": "suspensiones",
+     "pos": "SA",
+     "presa": "media4",
+     "reps": 4,
+     "colgar_s": 10,
+     "descanso_rep_s": 180
+    },
+    {
+     "tipo": "suspensiones",
+     "pos": "T3",
+     "presa": "ag3m",
+     "reps": 3,
+     "colgar_s": 10,
+     "descanso_rep_s": 180
+    }
+   ],
+   "jueves": [
+    {
+     "tipo": "suspensiones",
+     "pos": "SA",
+     "presa": "media4",
+     "reps": 4,
+     "colgar_s": 10,
+     "descanso_rep_s": 180
+    },
+    {
+     "tipo": "suspensiones",
+     "pos": "T3",
+     "presa": "ag3m",
+     "reps": 3,
+     "colgar_s": 10,
+     "descanso_rep_s": 180
+    }
+   ]
+  },
+  {
+   "n": 11,
+   "fase": "D2",
+   "nota": "8 suspensiones. Última semana dura.",
+   "martes": [
+    {
+     "tipo": "suspensiones",
+     "pos": "SA",
+     "presa": "media4",
+     "reps": 5,
+     "colgar_s": 10,
+     "descanso_rep_s": 180
+    },
+    {
+     "tipo": "suspensiones",
+     "pos": "T3",
+     "presa": "ag3m",
+     "reps": 3,
+     "colgar_s": 10,
+     "descanso_rep_s": 180
+    }
+   ],
+   "jueves": [
+    {
+     "tipo": "suspensiones",
+     "pos": "SA",
+     "presa": "media4",
+     "reps": 5,
+     "colgar_s": 10,
+     "descanso_rep_s": 180
+    },
+    {
+     "tipo": "suspensiones",
+     "pos": "T3",
+     "presa": "ag3m",
+     "reps": 3,
+     "colgar_s": 10,
+     "descanso_rep_s": 180
+    }
+   ]
+  },
+  {
+   "n": 12,
+   "fase": "DES",
+   "nota": "Test final y plan de mantenimiento.",
+   "martes": [
+    {
+     "tipo": "suspensiones",
+     "pos": "SA",
+     "presa": "media4",
+     "reps": 2,
+     "colgar_s": 10,
+     "descanso_rep_s": 180
+    },
+    {
+     "tipo": "suspensiones",
+     "pos": "T3",
+     "presa": "ag3m",
+     "reps": 2,
+     "colgar_s": 10,
+     "descanso_rep_s": 180
+    }
+   ],
+   "jueves": [
+    {
+     "tipo": "test"
+    }
+   ]
+  }
+ ],
+ "calentamiento": {
+  "completo": [
+   {
+    "id": "movilidad",
+    "t": "Movilidad general",
+    "min": 3,
+    "txt": "Cuello, hombros, brazos, muñecas y dedos; suave"
+   },
+   {
+    "id": "manos",
+    "t": "Abrir y cerrar las manos",
+    "min": 2,
+    "txt": "3 × 50 cierres y aperturas enérgicos"
+   },
+   {
+    "id": "gomas",
+    "t": "Gomas de hombro",
+    "min": 2,
+    "txt": "15 aperturas + 15 rotaciones externas"
+   },
+   {
+    "id": "escapulas",
+    "t": "Escápulas en el cazo",
+    "min": 1.5,
+    "txt": "2 × 5 bajadas y subidas de hombros, pies en la silla"
+   },
+   {
+    "id": "progresivas",
+    "t": "Suspensiones progresivas",
+    "min": 4,
+    "series": 5,
+    "colgar_s": 10,
+    "descanso_s": 60,
+    "pct": [
+     40,
+     55,
+     70,
+     80,
+     90
+    ],
+    "txt": "En la presa y posición del día, % de la carga de trabajo"
+   }
+  ],
+  "minimo": [
+   {
+    "id": "movilidad",
+    "t": "Movilidad",
+    "min": 1
+   },
+   {
+    "id": "manos",
+    "t": "Cierres de manos",
+    "txt": "2 × 50"
+   },
+   {
+    "id": "gomas",
+    "t": "Gomas",
+    "txt": "1 serie"
+   },
+   {
+    "id": "progresivas",
+    "t": "Suspensiones progresivas",
+    "series": 3,
+    "colgar_s": 10,
+    "descanso_s": 60
+   }
+  ],
+  "descanso_tras_tabla_antes_de_clase_min": 15
+ },
+ "version_corta": {
+  "calentamiento": "minimo",
+  "regla": "la mitad de las suspensiones, solo la posición principal del día (SA; en adaptación, las dos primeras series)"
+ },
+ "test": {
+  "dia": "jueves",
+  "semanas": [
+   1,
+   4,
+   8,
+   12
+  ],
+  "presa": "media4",
+  "pos": "SA",
+  "colgar_s": 10,
+  "inicio_pct_peso": 50,
+  "incremento_kg": 5,
+  "descanso_s": 180,
+  "parar_si": "margen ≤ 5 s o cualquier molestia",
+  "salto_si_facil": "margen ≥ 10 s: puede saltar a +10 kg",
+  "referencia": "carga del último intento con 5 s de margen",
+  "uso": {
+   "4": "carga semanas 5–7 (margen 5 s)",
+   "8": "carga semanas 9–11 = test + 2 kg (margen 3–4 s)",
+   "12": "comparar con semana 1"
+  },
+  "tabla_pct": [
+   {
+    "pct": 50,
+    "manos_kg": 40,
+    "bascula_kg": 41
+   },
+   {
+    "pct": 55,
+    "manos_kg": 45,
+    "bascula_kg": 36
+   },
+   {
+    "pct": 60,
+    "manos_kg": 49,
+    "bascula_kg": 32
+   },
+   {
+    "pct": 65,
+    "manos_kg": 53,
+    "bascula_kg": 28
+   },
+   {
+    "pct": 70,
+    "manos_kg": 57,
+    "bascula_kg": 24
+   },
+   {
+    "pct": 75,
+    "manos_kg": 61,
+    "bascula_kg": 20
+   },
+   {
+    "pct": 80,
+    "manos_kg": 65,
+    "bascula_kg": 16
+   },
+   {
+    "pct": 85,
+    "manos_kg": 69,
+    "bascula_kg": 12
+   },
+   {
+    "pct": 90,
+    "manos_kg": 73,
+    "bascula_kg": 8
+   },
+   {
+    "pct": 95,
+    "manos_kg": 77,
+    "bascula_kg": 4
+   },
+   {
+    "pct": 100,
+    "manos_kg": 81,
+    "bascula_kg": 0
+   }
+  ]
+ },
+ "progresion": {
+  "subir": "+2 kg si sobran ≥ 3 s sobre el margen en 2 sesiones seguidas, sin molestias; esa semana el volumen no sube",
+  "mantener": "margen justo: repetir carga",
+  "bajar": "falla el margen en ≥ 2 suspensiones, cansancio o piel mal: −5 kg o repetir semana",
+  "parar": "ámbar: parar la sesión; rojo: parar todo",
+  "una_variable": "volumen → kg → presa",
+  "tras_2_semanas_perdidas": "volver al inicio del bloque con −10 % de carga",
+  "tras_1_semana_perdida": "repetir la última semana hecha"
+ },
+ "semaforo": {
+  "verde": {
+   "nota": "nada, o cansancio difuso en el antebrazo < 24 h",
+   "accion": "seguir el plan"
+  },
+  "ambar": {
+   "nota": "molestia localizada leve (≤ 3/10) que no empeora, o dedo rígido por la mañana",
+   "accion": "parar la sesión; 3 días sin tabla ni regletas al límite; volver con −20 % y una semana atrás; si en una semana no se va o vuelve, consultar"
+  },
+  "rojo": {
+   "nota": "chasquido, dolor agudo, hinchazón/hematoma, dolor al apretar o estirar el dedo, pérdida de fuerza",
+   "accion": "parar todo, también la escalada; médico o fisio con experiencia en escalada"
+  }
+ },
+ "descanso_dedos": {
+  "horas_min_entre_dias_intensos": 48,
+  "tabla_antes_de_clase": true,
+  "nunca_dos_dias_seguidos": true
+ },
+ "calendario": {
+  "tabla": [
+   "martes",
+   "jueves"
+  ],
+  "roca": "fin de semana",
+  "crossfit": "lunes y miércoles, sin agotar el agarre"
+ },
+ "antagonistas": [
+  {
+   "t": "Curl inverso de muñeca",
+   "dosis": "2–3 × 15"
+  },
+  {
+   "t": "Extensores de dedos con goma",
+   "dosis": "2 × 20"
+  },
+  {
+   "t": "Flexiones",
+   "dosis": "2 × 15–20"
+  },
+  {
+   "t": "Rotación externa con goma",
+   "dosis": "2 × 15"
+  },
+  {
+   "t": "Estiramiento suave de flexores",
+   "dosis": "2 × 20–30 s"
+  }
+ ],
+ "copia_seguridad_recordatorio_dias": 14,
+ "sin_bascula_codigos": {
+  "2P": "dos pies en la silla",
+  "1P": "un pie",
+  "PT": "puntera rozando",
+  "0": "sin pies"
+ },
+ "cronometro": {
+  "preparacion_s": 5,
+  "descanso_posicion_s": 120,
+  "carga_inicial_adaptacion_kg": 40,
+  "nota": "preparacion, descanso entre posiciones y carga inicial confirmados por Pablo (22/12/2026)"
+ }
+}
