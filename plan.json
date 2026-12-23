@@ -13,15 +13,15 @@
    "nombre": "Regleta profunda de 4 dedos",
    "corto": "Regleta profunda",
    "tipo": "regleta",
-   "num": null,
-   "prof": "≈ 45 mm?"
+   "num": "5 y 11",
+   "prof": "50 mm"
   },
   "media4": {
    "nombre": "Regleta media de 4 dedos",
    "corto": "Regleta media",
    "tipo": "regleta",
-   "num": null,
-   "prof": "≈ 20 mm?"
+   "num": "12 y 17",
+   "prof": "15 mm"
   },
   "romo20": {
    "nombre": "Romo de 20°",
@@ -34,8 +34,8 @@
    "nombre": "Agujero medio de 3 dedos",
    "corto": "Agujero 3 medio",
    "tipo": "agujero",
-   "num": null,
-   "prof": "≈ 20–30 mm?"
+   "num": "2 y 3",
+   "prof": "25 mm"
   }
  },
  "posiciones": {
@@ -871,5 +871,233 @@
   "descanso_posicion_s": 120,
   "carga_inicial_adaptacion_kg": 40,
   "nota": "preparacion, descanso entre posiciones y carga inicial confirmados por Pablo (22/12/2026)"
+ },
+ "mapa": {
+  "img": "img/tabla.jpg",
+  "w": 1500,
+  "h": 452,
+  "bolsillos": [
+   {
+    "n": 1,
+    "x": 76.6,
+    "y": 99.7,
+    "w": 176.1,
+    "h": 68.9,
+    "largo_cm": 7.0,
+    "dedos": 3,
+    "pareja": "A",
+    "largo_par_cm": 7.0,
+    "prof_mm": 8,
+    "plan": null
+   },
+   {
+    "n": 2,
+    "x": 589.5,
+    "y": 99.7,
+    "w": 145.5,
+    "h": 68.9,
+    "largo_cm": 5.5,
+    "dedos": 3,
+    "pareja": "B",
+    "largo_par_cm": 5.5,
+    "prof_mm": 25,
+    "plan": "ag3m"
+   },
+   {
+    "n": 3,
+    "x": 788.5,
+    "y": 99.7,
+    "w": 145.5,
+    "h": 68.9,
+    "largo_cm": 5.5,
+    "dedos": 3,
+    "pareja": "B",
+    "largo_par_cm": 5.5,
+    "prof_mm": 25,
+    "plan": "ag3m"
+   },
+   {
+    "n": 4,
+    "x": 1244.1,
+    "y": 99.7,
+    "w": 187.6,
+    "h": 68.9,
+    "largo_cm": 7.5,
+    "dedos": 3,
+    "pareja": "A",
+    "largo_par_cm": 7.0,
+    "prof_mm": 8,
+    "plan": null
+   },
+   {
+    "n": 5,
+    "x": 23.0,
+    "y": 199.3,
+    "w": 245.0,
+    "h": 65.1,
+    "largo_cm": 9.5,
+    "dedos": 4,
+    "pareja": "C",
+    "largo_par_cm": 9.0,
+    "prof_mm": 50,
+    "plan": "prof4"
+   },
+   {
+    "n": 6,
+    "x": 302.4,
+    "y": 199.3,
+    "w": 126.3,
+    "h": 65.1,
+    "largo_cm": 5.0,
+    "dedos": 2,
+    "pareja": "D",
+    "largo_par_cm": 4.5,
+    "prof_mm": 50,
+    "plan": null
+   },
+   {
+    "n": 7,
+    "x": 451.7,
+    "y": 199.3,
+    "w": 160.8,
+    "h": 65.1,
+    "largo_cm": 6.5,
+    "dedos": 3,
+    "pareja": "E",
+    "largo_par_cm": 6.5,
+    "prof_mm": 50,
+    "plan": null
+   },
+   {
+    "n": 8,
+    "x": 646.9,
+    "y": 199.3,
+    "w": 233.5,
+    "h": 65.1,
+    "largo_cm": 9.0,
+    "dedos": 4,
+    "pareja": "F",
+    "largo_par_cm": 9.0,
+    "prof_mm": 55,
+    "plan": null
+   },
+   {
+    "n": 9,
+    "x": 911.0,
+    "y": 199.3,
+    "w": 160.8,
+    "h": 65.1,
+    "largo_cm": 6.5,
+    "dedos": 3,
+    "pareja": "E",
+    "largo_par_cm": 6.5,
+    "prof_mm": 50,
+    "plan": null
+   },
+   {
+    "n": 10,
+    "x": 1098.6,
+    "y": 199.3,
+    "w": 107.2,
+    "h": 65.1,
+    "largo_cm": 4.0,
+    "dedos": 2,
+    "pareja": "D",
+    "largo_par_cm": 4.5,
+    "prof_mm": 50,
+    "plan": null
+   },
+   {
+    "n": 11,
+    "x": 1244.1,
+    "y": 199.3,
+    "w": 210.5,
+    "h": 65.1,
+    "largo_cm": 8.5,
+    "dedos": 4,
+    "pareja": "C",
+    "largo_par_cm": 9.0,
+    "prof_mm": 50,
+    "plan": "prof4"
+   },
+   {
+    "n": 12,
+    "x": 191.4,
+    "y": 298.8,
+    "w": 222.0,
+    "h": 99.5,
+    "largo_cm": 8.5,
+    "dedos": 4,
+    "pareja": "G",
+    "largo_par_cm": 8.0,
+    "prof_mm": 15,
+    "plan": "media4"
+   },
+   {
+    "n": 13,
+    "x": 451.7,
+    "y": 298.8,
+    "w": 118.7,
+    "h": 99.5,
+    "largo_cm": 4.5,
+    "dedos": 2,
+    "pareja": "H",
+    "largo_par_cm": 4.5,
+    "prof_mm": 20,
+    "plan": null
+   },
+   {
+    "n": 14,
+    "x": 608.6,
+    "y": 298.8,
+    "w": 137.8,
+    "h": 99.5,
+    "largo_cm": 5.5,
+    "dedos": 3,
+    "pareja": "I",
+    "largo_par_cm": 5.5,
+    "prof_mm": 15,
+    "plan": null
+   },
+   {
+    "n": 15,
+    "x": 773.2,
+    "y": 298.8,
+    "w": 145.5,
+    "h": 99.5,
+    "largo_cm": 5.5,
+    "dedos": 3,
+    "pareja": "I",
+    "largo_par_cm": 5.5,
+    "prof_mm": 15,
+    "plan": null
+   },
+   {
+    "n": 16,
+    "x": 953.1,
+    "y": 298.8,
+    "w": 111.0,
+    "h": 99.5,
+    "largo_cm": 4.5,
+    "dedos": 2,
+    "pareja": "H",
+    "largo_par_cm": 4.5,
+    "prof_mm": 20,
+    "plan": null
+   },
+   {
+    "n": 17,
+    "x": 1102.4,
+    "y": 298.8,
+    "w": 206.7,
+    "h": 99.5,
+    "largo_cm": 8.0,
+    "dedos": 4,
+    "pareja": "G",
+    "largo_par_cm": 8.0,
+    "prof_mm": 15,
+    "plan": "media4"
+   }
+  ]
  }
 }

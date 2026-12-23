@@ -1,7 +1,8 @@
-﻿/* Interfaz de la app. Fase 2: Hoy, entreno guiado, cronómetro, registro, historial y copia de seguridad. */
+/* Interfaz de la app. Fase 2: Hoy, entreno guiado, cronómetro, registro, historial y copia de seguridad. */
 (function (BM) {
   'use strict';
-  var S = { plan: null, set: {}, ses: {}, sets: {}, view: 'hoy', wk: null, run: null, prep: null, tmr: null };
+  BM.views = {}; BM.acts = {}; BM.inputs = {};
+  var S = { tests: {}, weights: {}, fi: null, plan: null, set: {}, ses: {}, sets: {}, view: 'hoy', wk: null, run: null, prep: null, tmr: null };
   var $ = function (s) { return document.querySelector(s); };
   var DIAS = { martes: 'Martes', jueves: 'Jueves' }, DOW = { martes: 2, jueves: 4 };
   function esc(t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -68,8 +69,7 @@
     var p = S.plan, loads = {};
     p.semanas[w - 1][day].forEach(function (b, i) {
       if (b.tipo === 'test') return;
-      var k = lastKg(b.pos, b.presa);
-      if (k === '' && p.semanas[w - 1].fase === 'ADA') k = p.cronometro.carga_inicial_adaptacion_kg;
+      var k = BM.loadFor(w, b.pos, b.presa);
       loads[i] = k;
     });
     return loads;
@@ -78,8 +78,8 @@
   /* ---------- vistas ---------- */
   function render() {
     document.body.classList.toggle('run', S.view === 'run');
-    document.querySelectorAll('#tabs button').forEach(function (b) { b.classList.toggle('on', b.dataset.tab === (S.view === 'prep' || S.view === 'run' || S.view === 'fin' ? 'hoy' : S.view)); });
-    var v = { hoy: vHoy, prep: vPrep, run: vRun, fin: vFin, hist: vHist, mas: vMas }[S.view];
+    document.querySelectorAll('#tabs button').forEach(function (b) { b.classList.toggle('on', b.dataset.tab === (['prep', 'run', 'fin', 'test'].indexOf(S.view) >= 0 ? 'hoy' : S.view === 'edit' ? 'hist' : S.view)); });
+    var v = { hoy: vHoy, prep: vPrep, run: vRun, fin: vFin, hist: vHist, mas: vMas }[S.view] || BM.views[S.view];
     $('#app').innerHTML = v();
     if (S.view === 'run') drawLog();
     window.scrollTo(0, 0);
@@ -129,7 +129,7 @@
       var v = P.loads[u.blockIdx], bas = BM.num(v) !== null ? ' → báscula ' + Math.round((S.set.peso || S.plan.peso_kg) - BM.num(v)) + ' kg' : '';
       if (v === '' || v == null) ok = false;
       h += '<div class="blk"><img src="img/presa_' + u.presa + '.svg" alt=""><div class="grow"><b>' + esc(S.plan.posiciones[u.pos].nombre) + '</b><div class="mut small">' + esc(S.plan.presas[u.presa].corto) + ' · ' + (u.b.tipo === 'series' ? u.of + ' serie(s)' : u.of + ' × 10 s') + esc(bas) + '</div></div>' +
-        '<input type="text" inputmode="decimal" class="kg" data-act="load" data-i="' + u.blockIdx + '" value="' + esc(v) + '"></div>';
+        '<input type="text" inputmode="decimal" class="kg" data-act="load" data-i="' + u.blockIdx + '" value="' + esc(v) + '"></div>' + BM.sugHtml(u.pos, u.presa, u.blockIdx, P.w);
     });
     h += '</div>';
     if (built.steps.some(function (s) { return s.unit === 'test'; })) h += '<div class="card warn small">Esta sesión incluye el test. El test guiado llega en la Fase 3; hoy se anota a mano.</div>';
@@ -149,9 +149,10 @@
     if (st.kind === 'timed') h += '<button class="b grow" data-act="pause" id="pz">' + (e.paused !== null ? 'Seguir' : 'Pausa') + '</button><button class="b grow" data-act="repeat">Repetir</button><button class="b grow" data-act="skip">Saltar</button>';
     else h += '<button class="b p big" data-act="' + (st.type === 'logfinal' ? 'finish' : 'skip') + '">' + (st.type === 'logfinal' ? 'Terminar sesión' : 'Hecho') + '</button>';
     h += '</div>';
+    h += BM.runExtra(st);
     if (st.presa) {
       var u = st.uobj;
-      h += '<div class="card"><div class="blk"><img src="img/presa_' + st.presa + '.svg" alt=""><div class="grow"><b>' + esc(S.plan.posiciones[st.pos].nombre) + '</b><div class="mut">' + esc(S.plan.presas[st.presa].corto) + (u.kgPlanned ? ' · <b>' + esc(u.kgPlanned) + ' kg</b>' : '') + '</div></div></div></div>';
+      h += '<div class="card"><div class="blk"><img src="img/presa_' + st.presa + '.svg" alt=""><div class="grow"><b>' + esc(S.plan.posiciones[st.pos].nombre) + '</b><div class="mut">' + esc(S.plan.presas[st.presa].corto) + BM.holdTag(st.presa) + (u.kgPlanned ? ' · <b>' + esc(u.kgPlanned) + ' kg</b>' : '') + '</div></div></div></div>';
     }
     if (st.log) h += '<div class="card" id="log"></div>';
     if (nx && st.kind === 'timed') h += '<p class="mut small">Después: ' + esc(nx.title) + (nx.sub ? ' · ' + esc(nx.sub) : '') + '</p>';
@@ -225,7 +226,7 @@
     return h + '<button class="b p big" data-act="home">Volver a Hoy</button>';
   }
   function setLine(s) {
-    return '<div class="blk"><div class="grow"><b>' + esc(S.plan.posiciones[s.pos].nombre) + '</b> · ' + esc(S.plan.presas[s.presa].corto) + ' · ' + s.unit + '<div class="mut small">' + (s.done ? '✓' : '✗') + ' · ' + esc(s.kg) + ' kg · margen ' + (s.margin == null ? '—' : s.margin) + ' · molestia ' + s.pain + (s.notes ? ' · ' + esc(s.notes) : '') + '</div></div></div>';
+    return '<div class="blk" data-act="editset" data-id="' + esc(s.id) + '"><div class="grow"><b>' + esc(S.plan.posiciones[s.pos].nombre) + '</b> · ' + esc(S.plan.presas[s.presa].corto) + ' · ' + s.unit + '<div class="mut small">' + (s.done ? '✓' : '✗') + ' · ' + esc(s.kg) + ' kg · margen ' + (s.margin == null ? '—' : s.margin) + ' · molestia ' + s.pain + (s.notes ? ' · ' + esc(s.notes) : '') + '</div></div></div>';
   }
 
   /* ---------- historial y ajustes ---------- */
@@ -269,6 +270,7 @@
   document.addEventListener('click', function (ev) {
     var t = ev.target.closest('[data-act]'); if (!t) { var tb = ev.target.closest('#tabs button'); if (tb) { S.view = tb.dataset.tab; render(); } return; }
     var a = t.dataset.act, r = S.run, now = Date.now();
+    if (BM.acts[a]) { BM.acts[a](t, ev); return; }
     if (['load', 'kgin', 'notes', 'peso', 'startin', 'short', 'sound'].indexOf(a) >= 0) return;   // se gestionan en 'input'/'change'
     if (a === 'saveStart') { var v = $('#f-start').value; if (v) setSet('start', v).then(render); }
     else if (a === 'wk') { var w = S.wk || Math.min(12, Math.max(1, weekNow())); S.wk = Math.min(12, Math.max(1, w + (+t.dataset.d))); render(); }
@@ -294,6 +296,7 @@
   });
   document.addEventListener('input', function (ev) {
     var t = ev.target, a = t.dataset && t.dataset.act;
+    if (BM.inputs[a]) { BM.inputs[a](t); return; }
     if (a === 'load') { S.prep.loads[t.dataset.i] = t.value; var go = $('#go'); if (go) go.disabled = Object.keys(S.prep.loads).some(function (k) { return S.prep.loads[k] === '' || S.prep.loads[k] == null; }); }
     else if (a === 'kgin') { var s = curRec(); s.kg = t.value; saveRec(s); }
     else if (a === 'notes') { var s2 = curRec(); s2.notes = t.value; saveRec(s2); }
@@ -313,10 +316,12 @@
 
   /* ---------- arranque ---------- */
   function reload() {
-    return Promise.all([BM.db.getAll('settings'), BM.db.getAll('sessions'), BM.db.getAll('sets')]).then(function (r) {
+    return Promise.all([BM.db.getAll('settings'), BM.db.getAll('sessions'), BM.db.getAll('sets'), BM.db.getAll('tests'), BM.db.getAll('weights')]).then(function (r) {
       S.set = {}; r[0].forEach(function (x) { S.set[x.key] = x.value; });
       S.ses = {}; r[1].forEach(function (x) { S.ses[x.key] = x; });
       S.sets = {}; r[2].forEach(function (x) { S.sets[x.id] = x; });
+      S.tests = {}; r[3].forEach(function (x) { S.tests[x.id] = x; });
+      S.weights = {}; r[4].forEach(function (x) { S.weights[x.id] = x; });
     });
   }
   function banner(msg, btn) { var b = $('#banner'); b.hidden = false; b.innerHTML = '<span>' + msg + '</span><button class="b p" data-act="reload">' + btn + '</button>'; }
@@ -337,5 +342,6 @@
     if (navigator.serviceWorker && navigator.serviceWorker.ready) navigator.serviceWorker.ready.then(function (r) { r.active && r.active.postMessage('version'); });
   }).catch(function (e) { $('#app').innerHTML = '<div class="card warn">Error al arrancar: ' + esc(e.message) + '</div>'; });
 
-  BM._S = S; BM._render = render;   // para pruebas
+  BM._S = S; BM._render = render;
+  BM.u = { esc: esc, iso: iso, fmtT: fmtT, setSet: setSet, allSets: allSets, lastKg: lastKg, beep: beep, unlockAudio: unlockAudio, weekNow: weekNow };   // para pruebas
 })(window.BM = window.BM || {});

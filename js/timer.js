@@ -1,4 +1,4 @@
-/* Construcción de pasos de una sesión y motor del cronómetro (sin DOM, con marcas horarias reales). */
+﻿/* Construcción de pasos de una sesión y motor del cronómetro (sin DOM, con marcas horarias reales). */
 (function (BM) {
   'use strict';
 
@@ -44,7 +44,7 @@
         steps.push({ kind: 'manual', type: 'warm', title: w.t, txt: w.txt || '', min: w.min, sub: w.min ? '≈ ' + w.min + ' min' : '' });
       }
     });
-    if (hasTest) steps.push({ kind: 'manual', type: 'info', title: 'Test (Fase 3)', sub: 'El test guiado llega en la Fase 3. Hoy usa la hoja de la pág. 14 del PDF y apunta los intentos en las notas.', unit: 'test' });
+    if (hasTest) steps.push({ kind: 'manual', type: 'info', title: 'Test', sub: 'Hazlo ahora, tras el calentamiento. Al terminar, pulsa Hecho.', unit: 'test' });
 
     // unidades de trabajo
     work.forEach(function (o, wi) {
